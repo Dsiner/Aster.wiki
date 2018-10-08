@@ -1,5 +1,5 @@
 ## Getting Started
-* [Getting Started](https://github.com/Dsiner/RxNet/Getting-Started)
+* [Getting Started](https://github.com/Dsiner/RxNet/wiki/Getting-Started)
 
 ## Guide
 * [Applications](https://github.com/Dsiner/RxNet/wiki/Applications)
