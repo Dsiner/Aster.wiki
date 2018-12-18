@@ -1,7 +1,7 @@
 #### Chained form 3-1: Simple callback
 ```java
         // 3-1-1 SimpleCallback
-        RxNet.getDefault().get(url, params)
+        Aster.getDefault().get(url, params)
                 .request(new SimpleCallback<MovieInfo>() {
                     @Override
                     public void onSuccess(MovieInfo info) {
@@ -17,7 +17,7 @@
         -- Or --
 
         // 3-1-2 AsyncCallback
-        RxNet.getDefault().get(url, params)
+        Aster.getDefault().get(url, params)
                 .request(new AsyncCallback<MovieInfo, String>() {
                     @Override
                     public String apply(@NonNull MovieInfo info) throws Exception {
@@ -43,7 +43,7 @@
 
 #### Chained form 3-2: .observable(T) specifies a generic T-specific return type, calls Retrofit's observer instead of the Callback interface
 ```java
-        RxNet.getDefault().get(url, params)
+        Aster.getDefault().get(url, params)
                 .observable(MovieInfo.class)
                 .map(new Function<MovieInfo, MovieInfo>() {
                     @Override
@@ -70,9 +70,9 @@
                 });
 ```
 
-#### Chained form 3-3: RxNet.getRetrofit() gets Retrofit, fully customizable .create()
+#### Chained form 3-3: Aster.getRetrofit() gets Retrofit, fully customizable .create()
 ```java
-        RxNet.getRetrofit().create(SubAPI.class)
+        Aster.getRetrofit().create(SubAPI.class)
                 .get(url)
                 .subscribeOn(Schedulers.io())
                 .map(new Function<ResponseBody, ArrayList<Boolean>>() {

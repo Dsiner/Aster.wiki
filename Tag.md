@@ -1,6 +1,6 @@
 ### Subscribe
 ```java
-        RxNet.method()
+        Aster.method()
         .tag("tag")
         .request->;
 ```

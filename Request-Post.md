@@ -2,7 +2,7 @@
         Params params = new Params("https://api.douban.com/v2/movie/top250");
         params.addParam("start", "1");
         params.addParam("count", "10");
-        RxNet.post("top250", params)
+        Aster.post("top250", params)
                 .baseUrl("https://api.douban.com/v2/movie/")
                 .connectTimeout(5 * 1000)
                 .readTimeout(5 * 1000)

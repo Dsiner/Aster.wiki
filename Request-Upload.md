@@ -1,25 +1,24 @@
 ```java
-        RxNet.upload(url)
+        Aster.upload(url)
                 .connectTimeout(60 * 1000)
                 .readTimeout(60 * 1000)
                 .writeTimeout(60 * 1000)
                 .retryCount(3)
                 .retryDelayMillis(1000)
-                .addFile("File", file)
-                .request(new UploadCallback() {
+                .addImageFile("androidPicFile", file, new ProgressCallback() {
                     @Override
-                    public void onProgress(long currentLength, long totalLength) {
-                        ...do something in main thread
-                    }
+                    public void onStart() { }
 
                     @Override
-                    public void onError(Throwable e) {
-                        ...do something in main thread
-                    }
+                    public void onProgress(long currentLength, long totalLength) { }
 
                     @Override
-                    public void onComplete() {
-                        ...do something in main thread
-                    }
-                });
+                    public void onSuccess() { }
+
+                    @Override
+                    public void onError(Throwable e) { }
+
+                    @Override
+                    public void onCancel() { }
+                }).request();
 ```

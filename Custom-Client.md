@@ -2,12 +2,12 @@
 
 ```java
 public class Client {
-    public static RxNet.Singleton getTypeA() {
+    public static Aster.Singleton getTypeA() {
         return TypeA.INSTANCE;
     }
 
     private static class TypeA {
-        private final static RxNet.Singleton INSTANCE = new RxNet.Singleton() {
+        private final static Aster.Singleton INSTANCE = new Aster.Singleton() {
             private Retrofit clientDefault = RetrofitClient.getRetrofit(new HttpConfig()
                     .baseUrl("https://www.microsoft.com/")
                     .headers(new HeadersInterceptor.OnHeadInterceptor() {
