@@ -1,8 +1,17 @@
 [![License](https://img.shields.io/badge/license-Apache%202-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![API](https://img.shields.io/badge/API-9%2B-green.svg?style=flat)](https://android-arsenal.com/api?level=9)
-[![Download](https://api.bintray.com/packages/dsiner/maven/rxnet/images/download.svg) ](https://bintray.com/dsiner/maven/rxnet/_latestVersion)
+[![Download](https://api.bintray.com/packages/dsiner/maven/aster/images/download.svg) ](https://bintray.com/dsiner/maven/aster/_latestVersion)
 
-> A network request library based on `Retrofit2` + `Okhttp3` + `RxJava2`
+> A network request library based on `HttpURLConnection` + `OkHttp3` + `Volley` + `Retrofit2` + `RxJava2`
+
+## Integration libraries
+* HttpURLConnection
+* OkHttp3
+* Volley
+    * HttpURLConnection
+    * HttpClient
+    * OkHttp3
+* Retrofit
 
 ## Features
 - `1` chain, completely chained `.func0().func1().func2()...`, `Adaptive`, `Jane`

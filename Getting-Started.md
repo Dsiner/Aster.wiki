@@ -2,13 +2,13 @@ Maven:
 ```xml
 <dependency>
   <groupId>com.dsiner.lib</groupId>
-  <artifactId>rxnet</artifactId>
+  <artifactId>aster</artifactId>
   <version>1.2.0</version>
 </dependency>
 ```
 or Gradle:
 ```groovy
-compile 'com.dsiner.lib:rxnet:1.2.0'
+compile 'com.dsiner.lib:aster:1.2.0'
 ```
 
 or:
@@ -17,7 +17,7 @@ For example:
 
 ```groovy
 dependencies {
-    implementation('com.dsiner.lib:rxnet:1.2.0', {
+    implementation('com.dsiner.lib:aster:1.2.0', {
         exclude group: 'com.google.code.gson', module: 'gson'
         exclude group: 'com.squareup.okhttp3', module: 'okhttp'
         exclude group: 'com.squareup.okhttp3', module: 'logging-interceptor'
