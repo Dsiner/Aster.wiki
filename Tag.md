@@ -1,11 +1,12 @@
 ### Subscribe
 ```java
-        Aster.method()
+        Aster.get(...)
+        ...
         .tag("tag")
         .request->;
 ```
 
 ### Unsubscribe
 ```java
-        ApiManager.get().cancel("tag");
+        Aster.getManager().cancel("tag");
 ```

@@ -14,14 +14,15 @@
 * Retrofit
 
 ## Features
-- `1` chain, completely chained `.func0().func1().func2()...`, `Adaptive`, `Jane`
-- `2` Client forms (`Singleton` global configuration, ` New instance ` fully custom configuration)
-- `3` chained form, fully expanded
+- You can switch clients from HttpURLConnection or OkHttp3 or Volley or Retrofit2.
+- `1` chain, completely chained `.func0().func1().func2()...`, `Adaptive`, `Jane`.
+- `2` Client forms (`Singleton` global configuration, ` New instance ` fully custom configuration).
+- `3` chained form, fully expanded.
 
 ## Support
-- [x] Supports Get, Post, Head, Options, Put, Patch, Delete Request Protocol
-- [x] Support file download, progress callback
-- [x] Support file upload, progress callback
-- [x] Support for adding fixed header headers, dynamic header headers
-- [x] Support failure retry mechanism, can specify retry times, retry interval
-- [x] Support Tag, Cancel Data Request, Unsubscribe
+- [x] Supports Get, Post, Head, Options, Put, Patch, Delete Request Protocol.
+- [x] Support file download, progress callback.
+- [x] Support file upload, progress callback.
+- [x] Support for adding fixed header headers, dynamic header headers.
+- [x] Support failure retry mechanism, can specify retry times, retry interval.
+- [x] Support Tag, Cancel Data Request, Unsubscribe.

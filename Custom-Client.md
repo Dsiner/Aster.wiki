@@ -2,41 +2,43 @@
 
 ```java
 public class Client {
-    public static Aster.Singleton getTypeA() {
+    public static AsterModule.Singleton getTypeA() {
         return TypeA.INSTANCE;
     }
 
     private static class TypeA {
-        private final static Aster.Singleton INSTANCE = new Aster.Singleton() {
-            private Retrofit clientDefault = RetrofitClient.getRetrofit(new HttpConfig()
-                    .baseUrl("https://www.microsoft.com/")
-                    .headers(new HeadersInterceptor.OnHeadInterceptor() {
-                        @Override
-                        public void intercept(Request.Builder builder) {
-                            // Add a dynamic request header such as token
-                            builder.addHeader("token", "008");
-                        }
-                    })
-                    .connectTimeout(10 * 1000)
-                    .readTimeout(10 * 1000)
-                    .writeTimeout(10 * 1000)
-                    .retryCount(3)
-                    .retryDelayMillis(2 * 1000)
-                    .sslSocketFactory(SSLUtil.getSslSocketFactory(null, null, null)), true);
-            private Retrofit clientTransfer = RetrofitClient.getRetrofit(new HttpConfig()
-                    .baseUrl("https://www.microsoft.com/")
-                    .connectTimeout(10 * 1000)
-                    .readTimeout(10 * 1000)
-                    .writeTimeout(10 * 1000)
-                    .retryCount(3)
-                    .retryDelayMillis(2 * 1000)
-                    .sslSocketFactory(SSLUtil.getSslSocketFactory(null, null, null)), false);
+        private final static AsterModule.Singleton INSTANCE = new AsterModule.Singleton() {
+            private OkHttpClient clientDefault = OkHttpClient.create(IClient.TYPE_NORMAL,
+                    new Config().baseUrl("https://www.microsoft.com/")
+                            .headers(new HeadersInterceptor.OnHeadInterceptor() {
+                                @Override
+                                public void intercept(Map<String, String> heads) {
+                                    // Add a dynamic request header such as token
+                                    heads.put("token", "008");
+                                }
+                            })
+                            .connectTimeout(10 * 1000)
+                            .readTimeout(10 * 1000)
+                            .writeTimeout(10 * 1000)
+                            .retryCount(3)
+                            .retryDelayMillis(2 * 1000)
+                            .sslSocketFactory(SSLUtil.getSslSocketFactory(null, null, null))
+                            .log(true));
+            private OkHttpClient clientTransfer = OkHttpClient.create(IClient.TYPE_NORMAL,
+                    new Config().baseUrl("https://www.microsoft.com/")
+                            .connectTimeout(10 * 1000)
+                            .readTimeout(10 * 1000)
+                            .writeTimeout(10 * 1000)
+                            .retryCount(3)
+                            .retryDelayMillis(2 * 1000)
+                            .sslSocketFactory(SSLUtil.getSslSocketFactory(null, null, null))
+                            .log(false));
 
-            private Retrofit getClientDefault() {
+            private OkHttpClient getClientDefault() {
                 return clientDefault;
             }
 
-            private Retrofit getClientTransfer() {
+            private OkHttpClient getClientTransfer() {
                 return clientTransfer;
             }
 
@@ -44,17 +46,17 @@ public class Client {
             public GetRequest.Singleton get(String url) {
                 return new GetRequest.Singleton(url) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public GetRequest.Singleton get(String url, Map<String, String> params) {
+            public GetRequest.Singleton get(String url, Params params) {
                 return new GetRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
@@ -64,67 +66,67 @@ public class Client {
             public PostRequest.Singleton post(String url) {
                 return new PostRequest.Singleton(url) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public PostRequest.Singleton post(String url, Map<String, String> params) {
+            public PostRequest.Singleton post(String url, Params params) {
                 return new PostRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public HeadRequest.Singleton head(String url, Map<String, String> params) {
+            public HeadRequest.Singleton head(String url, Params params) {
                 return new HeadRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public OptionRequest.Singleton options(String url, Map<String, String> params) {
+            public OptionRequest.Singleton options(String url, Params params) {
                 return new OptionRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public PutRequest.Singleton put(String url, Map<String, String> params) {
+            public PutRequest.Singleton put(String url, Params params) {
                 return new PutRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public PatchRequest.Singleton patch(String url, Map<String, String> params) {
+            public PatchRequest.Singleton patch(String url, Params params) {
                 return new PatchRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
             }
 
             @Override
-            public DeleteRequest.Singleton delete(String url, Map<String, String> params) {
+            public DeleteRequest.Singleton delete(String url, Params params) {
                 return new DeleteRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientDefault();
                     }
                 };
@@ -134,17 +136,17 @@ public class Client {
             public DownloadRequest.Singleton download(String url) {
                 return new DownloadRequest.Singleton(url) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientTransfer();
                     }
                 };
             }
 
             @Override
-            public DownloadRequest.Singleton download(String url, Map<String, String> params) {
+            public DownloadRequest.Singleton download(String url, Params params) {
                 return new DownloadRequest.Singleton(url, params) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientTransfer();
                     }
                 };
@@ -154,7 +156,7 @@ public class Client {
             public UploadRequest.Singleton upload(String url) {
                 return new UploadRequest.Singleton(url) {
                     @Override
-                    protected Retrofit getClient() {
+                    protected OkHttpClient getClient() {
                         return getClientTransfer();
                     }
                 };

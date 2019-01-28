@@ -2,7 +2,7 @@
         Params params = new Params("https://api.douban.com/v2/movie/top250");
         params.addParam("start", "0");
         params.addParam("count", "10");
-        Aster.get("https://api.douban.com/v2/movie/top250", params)
+        Aster.get(params.rtp, params)
                 .request(new SimpleCallback<MovieInfo>() {
                     @Override
                     public void onSuccess(MovieInfo response) {
