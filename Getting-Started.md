@@ -36,11 +36,14 @@ For example:
 
 ```groovy
 dependencies {
+    implementation('com.dsiner.lib:aster:1.0.2', {
+        exclude group: 'com.dsiner.lib:aster', module: 'aster-base'
+    })
     // Base
     implementation('com.dsiner.lib:aster-base:1.0.0', {
         exclude group: 'com.google.code.gson', module: 'gson'
     })
-    implementation 'com.google.code.gson:gson:2.7'
+    implementation 'com.google.code.gson:gson:2.7.0'
 
     // Adapter - OkHttp
     implementation('com.dsiner.lib:aster-adapter-okhttp3:1.0.3', {
