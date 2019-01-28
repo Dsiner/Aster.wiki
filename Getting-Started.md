@@ -43,7 +43,7 @@ dependencies {
     implementation('com.dsiner.lib:aster-base:1.0.0', {
         exclude group: 'com.google.code.gson', module: 'gson'
     })
-    implementation 'com.google.code.gson:gson:2.7.0'
+    implementation 'com.google.code.gson:gson:2.7'
 
     // Adapter - OkHttp
     implementation('com.dsiner.lib:aster-adapter-okhttp3:1.0.3', {
