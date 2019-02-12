@@ -70,9 +70,9 @@
                 });
 ```
 
-#### Chained form 3-3: Aster.getRetrofit() gets Retrofit, fully customizable .create()
+#### Chained form 3-3: Aster.getAster().getRetrofit() gets Retrofit, fully customizable .create()
 ```java
-        Aster.getRetrofit().create(SubAPI.class)
+        Aster.getAster().getRetrofit().create(SubAPI.class)
                 .get(url)
                 .subscribeOn(Schedulers.io())
                 .map(new Function<ResponseBody, ArrayList<Boolean>>() {
