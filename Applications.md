@@ -33,7 +33,7 @@ Aster.init(getApplicationContext(), new AppAsterModule());
 #### AppAsterModule.class
 
 ```java
-public class AppAsterModule extends RetrofitModule {
+public class AppAsterModule extends OkHttpModule {
 
     @Override
     public void applyOptions(@NonNull Context context, @NonNull Config.Builder builder) {
@@ -53,8 +53,8 @@ public class AppAsterModule extends RetrofitModule {
                 .connectTimeout(10 * 1000)
                 .readTimeout(10 * 1000)
                 .writeTimeout(10 * 1000)
-                .retryCount(3)
-                .retryDelayMillis(2 * 1000)
+                .retryCount(0)
+                .retryDelayMillis(3 * 1000)
                 .sslSocketFactory(SSLUtil.getSslSocketFactory(null, null, null))
                 .log("AsterLog Back = ", Config.Level.BODY)
                 .debug(true)
